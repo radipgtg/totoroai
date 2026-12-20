@@ -2676,6 +2676,50 @@ html body #app .dash-card>div:last-child{color:var(--cf-moss)!important;font-wei
 html body #app .dash-card:hover>div:last-child{color:var(--cf-gold)!important;letter-spacing:.02em}
 @media(prefers-reduced-motion:reduce){html body #app .about,html body #app section:has(.dash-card){animation:none;opacity:1;transform:none}}
 </style>
+<style id="ui-final">
+/* ===== Konfirmasi pesanan di HP: bar bawah tidak lagi tertutup dock ===== */
+@media(max-width:860px){
+  body.pf-hasbar #dock{display:none!important}
+  html body .pf-mbar{z-index:90!important;box-shadow:0 -14px 28px -18px rgba(20,50,35,.45)}
+  html body.pf-hasbar{padding-bottom:116px!important}
+  html body #app .pf-pay,html body #app .pf-req{scroll-margin-bottom:130px}
+  html body #app .pf-opt{min-height:66px;padding:14px}
+  html body #app .pf-ot small{white-space:normal;line-height:1.4}
+}
+html body #app .pf-opt{opacity:1}
+html body #app .pf-opt .pf-ot b{color:var(--t)}
+html body #app .pf-opt .pf-ot small{color:var(--mute)}
+/* ===== Beranda: tidak ada ruang kosong ===== */
+html body #app section:empty,html body #app #usageHome:empty,html body #app #rkHome:empty{display:none!important;margin:0!important}
+html body #app .hero2.hx{min-height:0!important}
+html body #app .hero2~.dc,html body #app .hero2~section{margin-top:clamp(20px,3.4vw,40px)}
+html body #app .mt{margin-top:clamp(36px,5.4vw,68px)}
+html body #app .reveal{will-change:auto}
+/* ===== Masuk / Daftar ===== */
+html body #app .ax{opacity:1!important;transform:none!important;max-width:960px;margin:clamp(6px,2vw,24px) auto 0;border-radius:26px;box-shadow:0 30px 60px -34px rgba(20,60,40,.55)}
+html body #app .ax-side{background:radial-gradient(260px 200px at 100% 0,rgba(245,192,102,.28),transparent 70%),linear-gradient(150deg,#1d5a3b,#10301f)!important;color:#f4fbf3!important;min-height:100%;justify-content:flex-start;gap:4px}
+html body #app .ax-side h2{color:#fff!important;margin:14px 0 6px}
+html body #app .ax-side p{color:#d3e6d8!important}
+html body #app .ax-perks li{color:#eaf6ec!important;font-weight:600}
+html body #app .ax-logo{background:#ffffff22;min-width:56px;min-height:56px}
+html body #app .ax-logo-fb{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#ffffff26;border:1.5px solid #ffffff40;font:800 24px var(--serif);color:#fff}
+html body #app .ax-form{background:var(--surf);color:var(--t);display:flex;flex-direction:column;justify-content:center}
+html body #app .ax-form h2{color:var(--t)!important}
+html body #app .ax-form label{display:block;margin:14px 0 6px;font:700 13px var(--sans);color:var(--t)}
+html body #app .ax-form .sub{color:var(--mute)!important}
+@media(max-width:900px){
+  html body #app .ax{grid-template-columns:1fr!important;border-radius:22px}
+  html body #app .ax-side{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:18px 20px!important;min-height:0}
+  html body #app .ax-side h2{margin:0;font-size:22px;flex:1}
+  html body #app .ax-side p,html body #app .ax-perks,html body #app .ax-hills{display:none!important}
+  html body #app .ax-form{padding:22px 18px 26px}
+}
+/* ===== status deposit ===== */
+html body #app .sd-st.no{color:var(--rose)}
+html body #app .wl-cancel{color:var(--rose)!important;border-color:color-mix(in srgb,var(--rose) 45%,transparent)!important}
+html body #app #gChk{min-height:18px;font:600 12.5px var(--sans);margin-top:6px}
+html body #app #gChk.ok{color:var(--moss)}html body #app #gChk.bad{color:var(--rose)}html body #app #gChk.wt{color:var(--mute)}
+</style>
 </head>
 <body>
 <div id="boot" role="status" aria-label="Memuat Totoro AI">
@@ -6396,7 +6440,7 @@ html body .btn:not(.ghost):not(.red){box-shadow:0 14px 28px -16px color-mix(in s
 /* ==========================================================================
    4. CAROUSEL "OPEN CARD" BARU
    ========================================================================== */
-html body #app .oc{margin-top:clamp(56px,8vw,100px)}
+html body #app .oc{margin-top:clamp(28px,4vw,52px)}
 html body #app .oc-trk{gap:18px;padding:16px 6px 30px;scroll-padding-left:6px}
 html body #app .oc-c{--ac:var(--k-sage);flex:0 0 min(304px,80%)!important;min-height:452px!important;border-radius:30px!important;
   background:linear-gradient(170deg,color-mix(in srgb,var(--ac) 20%,var(--k-paper)) 0%,var(--k-paper) 52%)!important;
@@ -8211,5 +8255,262 @@ app.addEventListener("pointerenter",function(e){
 },true);
 })();
 </script>
+<script id="ui-final-js">
+(function(){
+var G=window.gsap;
+/* status deposit dibatalkan */
+var _ss=window.sdStatus;
+window.sdStatus=function(s){return s==="cancelled"?["no",T("Dibatalkan","Cancelled")]:_ss(s)};
+if(typeof TD!=="undefined"){TD.set("Batalkan deposit","Cancel deposit");TD.set("Deposit dibatalkan","Deposit cancelled");TD.set("Batalkan deposit ini?","Cancel this deposit?");TD.set("Ya, batalkan","Yes, cancel");TD.set("Link grup valid:","Group link valid:");TD.set("Memeriksa link grup…","Checking group link…")}
+/* tombol "Batalkan deposit" di kartu QRIS */
+var _qc=window.sdQrCard;
+if(typeof _qc==="function")window.sdQrCard=function(d){
+  var h=_qc(d);if(!h||h.indexOf("wl-live")<0)return h;
+  return h.replace('</button></div><div class="wl-live">','</button><button type="button" class="btn ghost sm wl-cancel" onclick="sdCancelDeposit(this)">'+T("Batalkan deposit","Cancel deposit")+'</button></div><div class="wl-live">')
+};
+window.sdCancelDeposit=async function(btn){
+  var d=SD&&SD.dep;if(!d)return;
+  var ok=true;
+  try{ok=await pfConfirm({title:T("Batalkan deposit ini?","Cancel this deposit?"),rows:[[T("Nominal","Amount"),rp(d.amount)]],note:T("Jangan bayar QRIS ini setelah dibatalkan.","Do not pay this QRIS once cancelled."),ok:T("Ya, batalkan","Yes, cancel")})}catch(e){ok=confirm(T("Batalkan deposit ini?","Cancel this deposit?"))}
+  if(!ok)return;
+  if(btn){btn.disabled=true}
+  try{await api("/api/saldo/deposit/"+d.id+"/cancel",{b:{}});SD.dep=null;toast(T("Deposit dibatalkan","Deposit cancelled"));vSaldo(true)}
+  catch(e){toast(""+(e.message||"Gagal membatalkan"));if(btn)btn.disabled=false}
+};
+/* cek link grup langsung saat diketik */
+var gt;
+document.addEventListener("input",function(e){
+  var el=e.target;if(!el||el.id!=="bG")return;
+  var st=document.getElementById("gChk");
+  if(!st){st=document.createElement("div");st.id="gChk";el.insertAdjacentElement("afterend",st)}
+  clearTimeout(gt);var v=el.value.trim();
+  if(!/chat\.whatsapp\.com\/[A-Za-z0-9_-]{8,}/i.test(v)){st.className="";st.textContent="";return}
+  st.className="wt";st.textContent=T("Memeriksa link grup…","Checking group link…");
+  gt=setTimeout(async function(){
+    try{var j=await api("/api/group/check",{b:{link:v}});if(el.value.trim()!==v)return;
+      st.className="ok";st.textContent=j.unchecked?T("Format link benar.","Link format looks right."):T("Link grup valid: ","Group link valid: ")+(j.name||"")}
+    catch(er){if(el.value.trim()!==v)return;st.className="bad";st.textContent=""+(er.message||"Link tidak valid")}
+  },800)
+});
+/* logo gagal muat -> huruf T */
+document.addEventListener("error",function(e){
+  var i=e.target;if(i&&i.classList&&i.classList.contains("ax-logo")){var s=document.createElement("span");s.className="ax-logo-fb";s.textContent="T";i.replaceWith(s)}
+},true);
+/* semua .reveal di layar dipastikan muncul */
+var app=document.getElementById("app");
+function show(){
+  if(!app)return;
+  app.querySelectorAll(".reveal:not(.in):not(.rv-in)").forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight*1.05&&r.bottom>-40){el.classList.add("in");if(parseFloat(getComputedStyle(el).opacity)<.98&&G)G.to(el,{opacity:1,y:0,scale:1,duration:.5,overwrite:"auto",clearProps:"transform"})}
+  })
+}
+var st;addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(show,300)},{passive:true});
+if(app)new MutationObserver(function(){setTimeout(show,1800)}).observe(app,{childList:true});
+setTimeout(show,2200);
+})();
+</script>
+
+<style id="totoro-mobile-polish-v1">
+/* Layout refinement: remove artificial top gaps and keep every checkout control visible. */
+html,body{max-width:100%;overflow-x:hidden}
+#app{min-width:0}
+.wrap{padding-top:clamp(14px,2.2vw,26px)}
+.hero2{padding-top:0;margin-top:0;min-height:0;gap:clamp(20px,3vw,38px)}
+.hero2 .hl,.hero2 .hr{min-width:0}
+.ax{margin:clamp(8px,2vw,22px) auto 0!important;align-items:stretch!important;overflow:hidden}
+.ax-side{min-height:0!important;align-self:stretch}
+.ax-form{min-width:0}
+.co{width:100%;max-width:1040px;margin:0 auto!important;overflow:visible}
+.co-grid{width:100%;margin:0!important;padding:clamp(14px,2.5vw,28px)!important;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr)!important;gap:clamp(14px,2.5vw,28px)!important}
+.co-form,.co-side,.co-sumcard,#pfBox,.pf-pay,.pf-req{min-width:0;max-width:100%}
+.co-side{display:grid!important;align-content:start;position:sticky;top:88px}
+.pf-pay{display:grid!important;grid-template-columns:minmax(0,1fr);width:100%;overflow:visible}
+.pf-opt{width:100%;min-width:0;grid-template-columns:42px minmax(0,1fr) 24px!important;white-space:normal!important}
+.pf-opt .pf-ot{min-width:0;overflow-wrap:anywhere}
+.pf-opt .pf-ot small{display:block;white-space:normal;line-height:1.45}
+.pf-req{overflow-wrap:anywhere}
+.pf-topup{max-width:100%;white-space:normal}
+.ax{gap:0!important}
+.ax-side,.ax-form{padding:clamp(20px,3vw,34px)!important}
+.ax-side{justify-content:center}
+@media(max-width:860px){
+ .hero2{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ .hero2 .hr{order:-1;max-width:520px;width:100%;margin:0 auto}
+ .hero2 .hx-art{max-height:420px}
+ .co-grid{grid-template-columns:minmax(0,1fr)!important;padding:16px!important;gap:16px!important}
+ .co-side{position:static!important;display:grid!important}
+ .co-sumcard{margin-top:0!important}
+ .ax{grid-template-columns:minmax(0,1fr)!important;max-width:560px!important}
+ .ax-side{display:none!important}
+}
+@media(max-width:600px){
+ .wrap{padding:14px 12px calc(88px + env(safe-area-inset-bottom))!important}
+ .hero2 h1{font-size:clamp(29px,8vw,39px)!important;line-height:1.12}
+ .hero2 .lead{font-size:14px}
+ .hero2 .acts{display:grid;grid-template-columns:1fr;gap:9px}
+ .hero2 .acts .btn{width:100%}
+ .co{border-radius:20px!important}
+ .co-hero{padding:18px 16px!important}
+ .co-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .co-steps span{min-width:0;text-align:center;white-space:normal;line-height:1.3;padding:10px 4px!important;font-size:10px!important}
+ .co-grid{padding:12px!important}
+ .co .pkgs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .co-form label{margin-top:14px}
+ .co-side{gap:12px!important}
+ .co-sumcard{padding:16px!important}
+ .pf-pay{margin:12px 0!important;gap:9px!important}
+ .pf-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .pf-opt{padding:12px!important;gap:9px!important;min-height:68px}
+ .pf-opt .pf-oi{width:38px;height:38px}
+ .pf-opt .pf-ot b{font-size:14px}
+ .pf-opt .pf-ot small{font-size:11px!important}
+ .pf-req{padding:11px!important;font-size:12px}
+ .ax{margin:0 auto!important;border-radius:22px!important}
+ .ax-form{padding:22px 18px!important}
+ .ax-form h2{font-size:26px!important;margin-top:18px}
+ .ax-go{width:100%;min-height:50px}
+ .ax-sw{text-align:center;line-height:1.6}
+}
+@media(min-width:861px){.co-grid{align-items:start}.co-side{position:sticky;top:92px}}
+</style>
+<script id="totoro-ux-fix-v1">
+(function(){
+  'use strict';
+  // Keep the payment selector inside the viewport on narrow screens after dynamic render.
+  function polish(){
+    var app=document.getElementById('app');if(!app)return;
+    app.querySelectorAll('.pf-opt').forEach(function(el){el.style.visibility='visible';el.style.display='grid';el.style.opacity='1'});
+    app.querySelectorAll('.co-grid').forEach(function(el){el.style.minWidth='0';el.style.width='100%'});
+    app.querySelectorAll('.co-side').forEach(function(el){if(innerWidth<=860){el.style.position='static';el.style.display='grid'}});
+  }
+  var queued=false;
+  function schedule(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;polish()})}
+  document.addEventListener('DOMContentLoaded',polish);
+  var app=document.getElementById('app');
+  if(app)new MutationObserver(schedule).observe(app,{childList:true,subtree:true});
+  addEventListener('resize',schedule,{passive:true});
+  addEventListener('orientationchange',schedule,{passive:true});
+})();
+</script>
+
+<style id="beranda-fix">
+/* ==========================================================================
+   BERANDA FIX — rapat, tidak ada space kosong, rapi di HP & desktop
+   (ditaruh paling akhir supaya menang atas semua override sebelumnya)
+   ========================================================================== */
+html body #app{--gap-s:clamp(20px,3vw,36px)}
+
+/* ---- Jarak antar section: seragam & rapat ---- */
+html body #app .hero2~*{margin-top:var(--gap-s)}
+html body #app .mt,html body #app .oc,html body #app .sx,html body #app .about,
+html body #app .demo2,html body #app .tt-car,html body #app section.g20,html body #app .faq{margin-top:var(--gap-s)}
+html body #app .mt+*{margin-top:12px}
+html body #app .mt.reveal+.acts,html body #app .mt+.mt{margin-top:var(--gap-s)}
+html body #app .about3{margin:14px 0 0}
+html body #app .acts.c{margin-top:16px}
+html body #app .fnotes{margin-top:var(--gap-s)}
+html body #app .endcta{margin-top:var(--gap-s)}
+
+/* Jaring pengaman: section yang telat muncul tidak jadi lubang kosong */
+@keyframes ttShow{to{opacity:1;transform:none}}
+html body #app .reveal:not(.in){animation:ttShow .01s 2.4s both}
+
+/* ---- HERO ---- */
+html body #app .hero2.hx{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(18px,3vw,40px);align-items:start;
+  padding:clamp(2px,1.2vw,14px) 0 0;min-height:0!important}
+html body #app .hero2.hx>.hl{min-width:0}
+html body #app .hero2.hx h1{font-size:clamp(29px,3.9vw,50px);line-height:1.08;letter-spacing:-.035em;margin:8px 0 14px}
+html body #app .hero2.hx .eyebrow{margin-bottom:6px}
+html body #app .hero2.hx .hstat{margin-bottom:0}
+html body #app .hero2.hx .tq{margin:0 0 12px;padding:2px 0 2px 14px;font-size:clamp(15.5px,1.5vw,18px);line-height:1.5}
+html body #app .hero2.hx .lead{margin:0;font-size:15px;line-height:1.65;max-width:58ch}
+/* kutipan & bisikan kedua mengulang pesan yang sama — disembunyikan biar tidak numpuk */
+html body #app .hero2.hx .hq,html body #app .hero2.hx .whisper{display:none!important}
+html body #app .hero2.hx .acts{margin-top:16px;gap:10px;flex-wrap:nowrap}
+html body #app .hero2.hx .acts .btn{flex:1 1 0;min-width:0;justify-content:center;white-space:nowrap;padding-inline:14px}
+html body #app .hero2.hx .hx-stats{margin:16px 0 0;padding-top:14px;flex-wrap:nowrap}
+html body #app .hero2.hx .hx-stats>div{flex:1;min-width:0;padding-right:14px;margin-right:14px}
+html body #app .hero2.hx .hx-stats b{font-size:clamp(19px,2.2vw,26px)}
+html body #app .hero2.hx .hchips{margin-top:12px;gap:6px;flex-wrap:wrap}
+html body #app .hero2.hx .hchips li{padding:6px 11px;font-size:12px}
+
+html body #app .hero2.hx>.hr{display:grid;gap:12px;min-width:0;align-content:start}
+/* parallax GSAP menggeser gambar ke atas -> muncul celah kosong; dimatikan */
+html body #app .hero2.hx .hx-art{height:auto!important;min-height:0!important;transform:none!important;rotate:none!important;translate:none!important;scale:none!important}
+html body #app .hero2.hx .hx-art>img{width:100%;height:auto;aspect-ratio:4/3;max-height:none}
+html body #app .hero2.hx .hx-cap{padding:40px 18px 14px;font-size:14px}
+html body #app .hero2.hx>.hr{grid-auto-rows:min-content}
+html body #app .hero2.hx .lvs{padding:0!important;margin:0!important;gap:12px;align-content:start;align-items:start;min-height:0!important;height:auto!important}
+html body #app .hero2.hx .lv{padding:18px}
+/* detail device (Browser/Screen/CPU/Battery) bikin kartu jam tinggi & menekan kolom kiri */
+html body #app .hero2.hx .lv .rows2,html body #app .hero2.hx .lv .bt2{display:none}
+
+/* ---- Tablet & HP ---- */
+@media(max-width:860px){
+  html body #app .hero2.hx{grid-template-columns:minmax(0,1fr);gap:16px}
+  /* teks utama + tombol dulu, gambar & kartu jam di bawahnya */
+  html body #app .hero2.hx>.hl{order:1}
+  html body #app .hero2.hx>.hr{order:2}
+  html body #app .hero2.hx .hx-art>img{aspect-ratio:16/9}
+  html body #app .hero2.hx .hx-badge{left:10px;top:12px;padding:7px 11px}
+  html body #app .hero2.hx .hx-badge b{font-size:16px}
+  html body #app .hero2.hx .lv{padding:16px}
+}
+@media(max-width:480px){
+  html body #app .hero2.hx h1{font-size:29px}
+  html body #app .hero2.hx .acts .btn{padding-inline:8px;font-size:13px;gap:6px}
+  html body #app .hero2.hx .hx-stats>div{padding-right:10px;margin-right:10px}
+  html body #app .hero2.hx .hchips li{padding:5px 9px;font-size:11.5px}
+}
+
+/* ---- Strip perintah & kartu layanan ---- */
+html body #app .tape{margin-top:var(--gap-s);padding:9px 0}
+html body #app .oc-head{margin-bottom:14px}
+html body #app .oc-c{min-height:0}
+html body #app .oc-c h3{font-size:clamp(21px,2.4vw,26px);margin:8px 0 6px}
+html body #app .oc-from{padding-top:18px}
+html body #app .oc-trk{padding-bottom:10px}
+html body #app .f3k{padding-block:clamp(18px,3vw,28px)}
+
+/* ---- Monitor server ---- */
+html body #app .sx-head{margin-bottom:14px}
+html body #app .sx-grid{gap:12px}
+html body #app .sx-card{padding:clamp(16px,2.2vw,22px)}
+html body #app .sx-card h4{margin-bottom:8px}
+@media(max-width:900px){
+  html body #app .sx-ms{font-size:clamp(56px,16vw,84px);margin:6px 0}
+  html body #app .sx-sp{height:64px}
+  html body #app .sx-dial{width:84px;height:84px}
+  html body #app .sx-dial .big{font-size:18px}
+  html body #app .sx-m{grid-column:span 6}
+  html body #app .sx-rows{grid-column:1/-1;padding:14px 16px}
+  html body #app .sx-rows .kv{padding:7px 0}
+}
+@media(min-width:560px) and (max-width:900px){
+  html body #app .sx-m{grid-column:span 3}
+}
+@media(max-width:480px){
+  html body #app .sx-m{grid-column:span 6;flex-direction:column;align-items:flex-start;gap:4px}
+}
+
+/* ---- Kartu penjelasan, demo, alur, FAQ ---- */
+html body #app .about3>div{padding:clamp(16px,2vw,22px)}
+html body #app .demo2{align-items:start;gap:clamp(18px,3vw,36px)}
+@media(max-width:860px){
+  html body #app .demo2{grid-template-columns:minmax(0,1fr)}
+  html body #app .demo2>div:first-child{max-width:340px;width:100%;margin-inline:auto}
+}
+html body #app .flow{margin-top:14px}
+html body #app .flow li{padding-block:4px}
+@media(max-width:600px){
+  html body #app .flow{grid-template-columns:1fr 1fr;gap:14px 0}
+  html body #app .flow li{padding:2px 14px}
+  html body #app .fnote{padding:14px 4px}
+}
+html body #app .endcta{padding-block:clamp(22px,4vw,40px)}
+</style>
 </body>
 </html>
