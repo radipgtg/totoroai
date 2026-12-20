@@ -8511,6 +8511,23 @@ html body #app .flow li{padding-block:4px}
   html body #app .fnote{padding:14px 4px}
 }
 html body #app .endcta{padding-block:clamp(22px,4vw,40px)}
+
+/* ==== CHECKOUT di HP: kotak pilihan pembayaran (QRIS / Saldo) tidak gepeng lagi ====
+   Penyebab: kartu ringkasan dijadikan bar sticky 2 kolom + wrapper display:contents,
+   sehingga pilihan pembayaran terjepit di kolom selebar ~34px. Dikembalikan jadi kartu biasa. */
+@media(max-width:900px){
+  html:root body #app .co-sumcard{position:static!important;display:block!important;padding:16px!important;margin-top:4px;border-radius:22px!important;box-shadow:none!important;z-index:auto}
+  html:root body #app .co-sumcard h4{display:block!important}
+  html:root body #app .co-sumcard>div{display:block!important}
+  html:root body #app .co-sumcard .kv:not(:last-child){display:flex!important}
+  html:root body #app .co-sumcard .kv:last-child{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:12px;padding:10px 0!important;font-size:14px;color:var(--t)}
+  html:root body #app .co-sumcard #tot{font-size:22px!important}
+  html:root body #app .co-sumcard .btn.full,html:root body #app .co-sumcard #bB{display:flex;width:100%!important;margin:12px 0 0!important;padding:14px 16px!important;font-size:15px;justify-content:center}
+  html:root body #app .co-sumcard #pfBox{display:block;width:100%}
+  html:root body #app .pf-pay{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;margin:12px 0!important}
+  html:root body #app .pf-opt{min-height:64px}
+  html:root body #app .pf-req{width:100%}
+}
 </style>
 </body>
 </html>
